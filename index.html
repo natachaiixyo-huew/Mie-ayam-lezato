@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mie Ayam Lezato</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f4f4f4;
+            color: #333;
+        }
+        header {
+            background-color: #ff6b35;
+            color: white;
+            text-align: center;
+            padding: 20px;
+        }
+        .container {
+            max-width: 800px;
+            margin: 20px auto;
+            padding: 20px;
+            background-color: white;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+        img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 8px;
+        }
+        .menu {
+            margin: 20px 0;
+        }
+        .toppings {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .topping {
+            display: flex;
+            align-items: center;
+        }
+        .total {
+            font-size: 1.2em;
+            font-weight: bold;
+            margin-top: 20px;
+        }
+        .contact {
+            text-align: center;
+            margin-top: 30px;
+        }
+        a {
+            color: #ff6b35;
+            text-decoration: none;
+        }
+        a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Mie Ayam Lezato</h1>
+        <p>Mie ayam lezat untuk semua kalangan!</p>
+    </header>
+
+    <div class="container">
+        <h2>Tentang Kami</h2>
+        <p>Kami menjual mie ayam yang lezat dan segar. Berjualan di kantin sekolah, dan juga menerima pesanan online (PO) via WhatsApp.</p>
+        
+        <img src="https://images.unsplash.com/photo-1551024506-0bccd828d307?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Mie Ayam Lezato" />
+        
+        <div class="menu">
+            <h2>Menu</h2>
+            <p><strong>Harga Dasar:</strong> Rp 5.000 (Original)</p>
+            <p><strong>Topping Tambahan:</strong> Rp 2.000 per topping (Bakso, Jamur, Sosis)</p>
+            
+            <h3>Pilih Topping Anda:</h3>
+            <div class="toppings">
+                <label class="topping">
+                    <input type="checkbox" id="bakso" onchange="calculateTotal()"> Bakso (+Rp 2.000)
+                </label>
+                <label class="topping">
+                    <input type="checkbox" id="jamur" onchange="calculateTotal()"> Jamur (+Rp 2.000)
+                </label>
+                <label class="topping">
+                    <input type="checkbox" id="sosis" onchange="calculateTotal()"> Sosis (+Rp 2.000)
+                </label>
+            </div>
+            
+            <div class="total">
+                Total Harga: Rp <span id="totalPrice">5000</span>
+            </div>
+        </div>
+        
+        <div class="contact">
+            <h2>Pesan Sekarang!</h2>
+            <p>Datang langsung ke kantin sekolah kami, atau hubungi via WhatsApp untuk PO.</p>
+            <a href="https://wa.me/62895395429966?text=Halo,%20saya%20mau%20pesan%20mie%20ayam%20lezato" target="_blank">Hubungi WhatsApp</a>
+        </div>
+    </div>
+
+    <script>
+        function calculateTotal() {
+            let basePrice = 5000;
+            let toppingPrice = 2000;
+            let total = basePrice;
+            
+            if (document.getElementById('bakso').checked) total += toppingPrice;
+            if (document.getElementById('jamur').checked) total += toppingPrice;
+            if (document.getElementById('sosis').checked) total += toppingPrice;
+            
+            document.getElementById('totalPrice').textContent = total;
+        }
+    </script>
+</body>
+</html>
